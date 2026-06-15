@@ -1,0 +1,6 @@
+{
+  "name": "Divine Browser",
+  "description": "A fully featured, private, and secure custom web browser with built-in ad-blocking, tab isolation, and bookmarks/history manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

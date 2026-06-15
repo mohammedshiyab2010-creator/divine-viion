@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gaming_bg_dark">
+
+    <!-- High-Energy Sleek Top Address Bar & Header Component -->
+    <RelativeLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="@color/gaming_surface"
+        android:elevation="6dp"
+        android:paddingHorizontal="16dp"
+        android:layout_alignParentTop="true">
+
+        <!-- Logo or Active Mode Notch Badge -->
+        <ImageView
+            android:id="@+id/logoBadge"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_launcher_default"
+            android:contentDescription="Gaming Portal Emblem" />
+
+        <!-- Futuristic Action Bar styled like a gaming peripheral -->
+        <LinearLayout
+            android:id="@+id/addressBarContainer"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_toEndOf="@id/logoBadge"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="14dp"
+            android:background="@drawable/gaming_search_bar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp">
+
+            <!-- Input address field -->
+            <EditText
+                android:id="@+id/urlInputEditText"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="Search or enter URL"
+                android:imeOptions="actionGo"
+                android:importantForAutofill="no"
+                android:inputType="textUri"
+                android:textColor="@color/gaming_text_primary"
+                android:textColorHint="@color/gaming_text_secondary"
+                android:textSize="14sp" />
+
+            <!-- Neon Reload Key -->
+            <ImageButton
+                android:id="@+id/btnReload"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_rotate"
+                android:contentDescription="Reload URL"
+                android:tint="@color/gaming_accent_neon" />
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <!-- Sub-notch Neon Division Line -->
+    <View
+        android:id="@+id/neonDivider"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_below="@id/topBar"
+        android:background="@color/gaming_accent_neon" />
+
+    <!-- Bottom sleek gaming navigation bar layout -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@color/gaming_surface"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:layout_alignParentBottom="true">
+
+        <!-- Back navigational action button -->
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_media_previous"
+            android:tint="@color/gaming_text_secondary"
+            android:contentDescription="Navigate Back" />
+
+        <!-- Forward navigational action button -->
+        <ImageButton
+            android:id="@+id/btnForward"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_media_next"
+            android:tint="@color/gaming_text_secondary"
+            android:contentDescription="Navigate Forward" />
+
+        <!-- Home Button Styled with pulsing neon accents -->
+        <ImageButton
+            android:id="@+id/btnHome"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_info_details"
+            android:tint="@color/gaming_accent_neon"
+            android:contentDescription="Divine Home Portal" />
+
+        <!-- Active Tab Counter Badge Button -->
+        <RelativeLayout
+            android:id="@+id/btnTabs"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <!-- Tab Border Frame (Neon Peripheral Style) -->
+            <View
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/gaming_search_bar" />
+
+            <!-- Digit Indicator -->
+            <TextView
+                android:id="@+id/tabCountText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="1"
+                android:textStyle="bold"
+                android:textColor="@color/gaming_accent_neon"
+                android:textSize="10sp" />
+        </RelativeLayout>
+
+        <!-- Divine AI Menu button with high energy neon glow -->
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_preferences"
+            android:tint="@color/gaming_text_secondary"
+            android:contentDescription="Divine Customizer Menu" />
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/bottomDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_above="@id/bottomBar"
+        android:background="#1C1C24" />
+
+    <!-- Core WebView container - Blends perfectly with gaming_bg_dark when reloading or rendering dark sites -->
+    <FrameLayout
+        android:id="@+id/webview_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/neonDivider"
+        android:layout_above="@id/bottomDivider"
+        android:background="@color/gaming_bg_dark">
+
+        <WebView
+            android:id="@+id/mainWebView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/gaming_bg_dark" />
+
+    </FrameLayout>
+
+</RelativeLayout>
